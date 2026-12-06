@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pippi Mundo Infantil | Catálogo Digital</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    h1, h2, h3, .font-display { font-family: 'Fredoka', sans-serif; }
+  </style>
+</head>
+<body class="bg-amber-50/40 text-slate-800 pb-28">
+
+  <!-- Barra superior -->
+  <div class="bg-gradient-to-r from-pink-500 via-amber-400 to-sky-500 text-white text-xs font-semibold py-2 px-4 text-center">
+    Maracaibo, Zulia · Av. Libertador, C.C. Las Playitas, Pasillo 2
+  </div>
+
+  <!-- Header -->
+  <header class="bg-white/95 backdrop-blur sticky top-0 z-30 border-b border-amber-100 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <!-- ESPACIO PARA EL LOGO ORIGINAL -->
+        <div class="w-14 h-14 rounded-full border-2 border-amber-300 bg-white overflow-hidden flex items-center justify-center shrink-0 shadow-sm">
+          <img
+            src="img/logo.jpg"
+            alt="Logo Pippi Mundo Infantil"
+            class="w-full h-full object-contain p-1 bg-white"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <span class="hidden text-[11px] font-bold text-pink-600 text-center px-1 leading-tight">Tu Logo</span>
+        </div>
+        <div>
+          <h1 class="text-xl sm:text-2xl font-bold text-pink-600 leading-tight">Pippi Mundo Infantil</h1>
+          <p class="text-xs sm:text-sm text-slate-500">Todo en juguetería y accesorios para bebé</p>
+        </div>
+      </div>
+
+      <button
+        onclick="toggleCart()"
+        class="relative bg-emerald-500 hover:bg-emerald-600 active:scale-95 transition text-white font-semibold text-sm px-4 py-2.5 rounded-full shadow-sm flex items-center gap-2 shrink-0"
+      >
+        <span>Mi Lista</span>
+        <span id="cart-badge" class="bg-white text-emerald-700 text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero / Información rápida -->
+  <section class="max-w-5xl mx-auto px-4 pt-6 pb-4">
+    <div class="bg-white rounded-3xl p-5 sm:p-6 border border-amber-100 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <span class="inline-block bg-sky-100 text-sky-700 text-xs font-bold px-3 py-1 rounded-full mb-2">
+          Catálogo Interactivo · Muestra
+        </span>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-800">
+          Elige los juguetes o artículos y consulta directo por WhatsApp
+        </h2>
+        <p class="text-sm text-slate-500 mt-1">
+          Filtra por categoría, arma tu lista de interés y envíala lista para confirmar disponibilidad y precios.
+        </p>
+      </div>
+      <a
+        href="https://wa.me/584246675576?text=Hola%20Pippi%20Mundo%20Infantil%2C%20vengo%20de%20ver%20su%20cat%C3%A1logo%20web"
+        target="_blank"
+        class="bg-pink-500 hover:bg-pink-600 text-white text-sm font-semibold px-5 py-3 rounded-2xl text-center transition shrink-0 shadow-sm"
+      >
+        Escribir al WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <!-- Buscador y Filtros -->
+  <section class="max-w-5xl mx-auto px-4 py-2 space-y-3">
+    <div class="relative">
+      <input
+        type="text"
+        id="search-input"
+        oninput="renderProducts()"
+        placeholder="Buscar andador, triciclo, guitarra, carretilla..."
+        class="w-full bg-white border border-slate-200 focus:border-pink-400 focus:ring-2 focus:ring-pink-100 rounded-2xl px-4 py-3 text-sm outline-none transition"
+      />
+    </div>
+
+    <div class="flex gap-2 overflow-x-auto pb-1 no-scrollbar" id="category-filters">
+      <button onclick="setCategory('Todos', this)" class="cat-btn active bg-pink-500 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full whitespace-nowrap transition">
+        Todos
+      </button>
+      <button onclick="setCategory('Bebés y Primeros Pasos', this)" class="cat-btn bg-white text-slate-600 border border-slate-200 text-xs sm:text-sm font-semibold px-4 py-2 rounded-full whitespace-nowrap transition">
+        Bebés y Primeros Pasos
+      </button>
+      <button onclick="setCategory('Juguetes Musicales', this)" class="cat-btn bg-white text-slate-600 border border-slate-200 text-xs sm:text-sm font-semibold px-4 py-2 rounded-full whitespace-nowrap transition">
+        Juguetes Musicales
+      </button>
+      <button onclick="setCategory('Aire Libre y Juegos', this)" class="cat-btn bg-white text-slate-600 border border-slate-200 text-xs sm:text-sm font-semibold px-4 py-2 rounded-full whitespace-nowrap transition">
+        Aire Libre y Juegos
+      </button>
+    </div>
+  </section>
+
+  <!-- Grid de Productos -->
+  <main class="max-w-5xl mx-auto px-4 pt-4">
+    <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- Se llena con JavaScript -->
+    </div>
+  </main>
+
+  <!-- Ubicación y Pie de Página -->
+  <footer class="max-w-5xl mx-auto px-4 mt-12">
+    <div class="bg-white rounded-3xl p-6 border border-amber-100 text-center sm:text-left flex flex-col sm:flex-row justify-between items-center gap-4">
+      <div>
+        <h3 class="font-bold text-lg text-pink-600">Pippi Mundo Infantil</h3>
+        <p class="text-sm text-slate-600 mt-1">
+          Avenida Libertador, C.C. Las Playitas, Pasillo 2 · Maracaibo, Zulia
+        </p>
+        <p class="text-xs text-slate-400 mt-1">
+          Instagram: @pippimundoinfantil_ · TikTok: @pippimundoinfantil · Tel: 0424-6675576
+        </p>
+      </div>
+      <div class="text-xs text-slate-400">
+        Vista previa desarrollada por <span class="font-semibold text-slate-600">WebExpress</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botón flotante móvil -->
+  <div id="floating-bar" class="fixed bottom-4 left-4 right-4 max-w-md mx-auto z-30 hidden">
+    <button
+      onclick="toggleCart()"
+      class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-5 rounded-2xl shadow-lg flex items-center justify-between transition"
+    >
+      <span>Ver lista para cotizar (<span id="floating-count">0</span>)</span>
+      <span class="text-xs bg-white/20 px-2.5 py-1 rounded-lg">Enviar a WhatsApp →</span>
+    </button>
+  </div>
+
+  <!-- Modal / Drawer de Lista de Cotización -->
+  <div id="cart-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-6 max-h-[85vh] flex flex-col shadow-xl">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 class="text-lg font-bold text-slate-800">Tu lista de interés</h3>
+        <button onclick="toggleCart()" class="text-slate-400 hover:text-slate-600 text-sm font-semibold px-2 py-1">Cerrar ✕</button>
+      </div>
+
+      <div id="cart-items" class="py-4 space-y-3 overflow-y-auto flex-1">
+        <!-- Items seleccionados -->
+      </div>
+
+      <div class="pt-3 border-t border-slate-100 space-y-2">
+        <p class="text-xs text-slate-500 text-center">
+          Al enviar, se abrirá WhatsApp con tu lista lista para consultar precios y disponibilidad.
+        </p>
+        <button
+          onclick="sendWhatsApp()"
+          class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3.5 rounded-2xl transition shadow-sm"
+        >
+          Consultar disponibilidad por WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "584246675576";
+
+    const products = [
+      {
+        id: 1,
+        name: "Andador Caminador 2 en 1",
+        category: "Bebés y Primeros Pasos",
+        badge: "Bebés",
+        description: "Panel interactivo desmontable con música, luces y modo caminadora para primeros pasos.",
+        image: "img/andador.jpg"
+      },
+      {
+        id: 2,
+        name: "Triciclo Evolutivo Marca Crom",
+        category: "Bebés y Primeros Pasos",
+        badge: "Paseo",
+        description: "Con capota protectora, barra de empuje dirigible, cinturón de seguridad y cesta trasera.",
+        image: "img/triciclo.jpg"
+      },
+      {
+        id: 3,
+        name: "Guitarra Musical Shelcore (1+ años)",
+        category: "Juguetes Musicales",
+        badge: "1+ año",
+        description: "Modelo Groove 'N Go Band Wagon con teclas de colores, sonidos didácticos y luces.",
+        image: "img/guitarra-roja.jpg"
+      },
+      {
+        id: 4,
+        name: "Guitarra Musical Rock Guitar (3+ años)",
+        category: "Juguetes Musicales",
+        badge: "3+ años",
+        description: "Diseño rosado infantil con botones de melodías y efectos musicales para niñas.",
+        image: "img/guitarra-rosada.jpg"
+      },
+      {
+        id: 5,
+        name: "Carretilla Infantil con Pala y Casco",
+        category: "Aire Libre y Juegos",
+        badge: "Juego activo",
+        description: "Set resistente en colores amarillo y rojo, ideal para juegos de construcción y jardín.",
+        image: "img/carretilla.jpg"
+      }
+    ];
+
+    let selectedCategory = "Todos";
+    let cart = [];
+
+    function setCategory(cat, btn) {
+      selectedCategory = cat;
+      document.querySelectorAll(".cat-btn").forEach(b => {
+        b.classList.remove("bg-pink-500", "text-white");
+        b.classList.add("bg-white", "text-slate-600", "border", "border-slate-200");
+      });
+      btn.classList.remove("bg-white", "text-slate-600", "border", "border-slate-200");
+      btn.classList.add("bg-pink-500", "text-white");
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const query = document.getElementById("search-input").value.toLowerCase().trim();
+      const grid = document.getElementById("products-grid");
+
+      const filtered = products.filter(p => {
+        const matchesCat = selectedCategory === "Todos" || p.category === selectedCategory;
+        const matchesText = p.name.toLowerCase().includes(query) || p.description.toLowerCase().includes(query);
+        return matchesCat && matchesText;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-400 text-sm">No encontramos juguetes con ese nombre.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(product => {
+        const inCart = cart.find(item => item.id === product.id);
+        return `
+          <article class="bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-md transition">
+            <div>
+              <div class="relative aspect-square bg-white overflow-hidden flex items-center justify-center border-b border-slate-50">
+                <img
+                  src="${product.image}"
+                  alt="${product.name}"
+                  class="w-full h-full object-contain p-2 bg-white"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="hidden flex-col items-center justify-center text-slate-400 text-xs p-4 text-center">
+                  <span class="font-semibold">Imagen del producto</span>
+                  <span>(${product.image})</span>
+                </div>
+                <span class="absolute top-3 left-3 bg-white/95 text-pink-600 text-xs font-bold px-3 py-1 rounded-full shadow-xs border border-pink-100">
+                  ${product.badge}
+                </span>
+              </div>
+
+              <div class="p-4">
+                <p class="text-[11px] font-semibold uppercase tracking-wide text-sky-600">${product.category}</p>
+                <h3 class="text-base font-bold text-slate-800 mt-0.5">${product.name}</h3>
+                <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">${product.description}</p>
+              </div>
+            </div>
+
+            <div class="px-4 pb-4 pt-1 flex items-center gap-2">
+              <button
+                onclick="addToCart(${product.id})"
+                class="flex-1 ${inCart ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-400 hover:bg-amber-500 text-slate-900'} font-bold text-xs py-2.5 px-3 rounded-xl transition"
+              >
+                ${inCart ? `En tu lista (${inCart.qty}) +` : '+ Agregar para cotizar'}
+              </button>
+              <a
+                href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hola Pippi Mundo Infantil, me gustaría consultar el precio y disponibilidad de: ' + product.name)}"
+                target="_blank"
+                class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs py-2.5 px-3 rounded-xl transition"
+              >
+                Consultar
+              </a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function addToCart(id) {
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        const prod = products.find(p => p.id === id);
+        cart.push({ ...prod, qty: 1 });
+      }
+      updateCartUI();
+      renderProducts();
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== id);
+      }
+      updateCartUI();
+      renderProducts();
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((acc, item) => acc + item.qty, 0);
+      document.getElementById("cart-badge").textContent = totalItems;
+      document.getElementById("floating-count").textContent = totalItems;
+
+      const floatingBar = document.getElementById("floating-bar");
+      if (totalItems > 0) {
+        floatingBar.classList.remove("hidden");
+      } else {
+        floatingBar.classList.add("hidden");
+      }
+
+      const container = document.getElementById("cart-items");
+      if (cart.length === 0) {
+        container.innerHTML = `<p class="text-sm text-slate-400 text-center py-8">Aún no has agregado juguetes a tu lista.</p>`;
+        return;
+      }
+
+      container.innerHTML = cart.map(item => `
+        <div class="flex items-center justify-between gap-3 bg-slate-50 p-3 rounded-2xl">
+          <div>
+            <p class="text-sm font-bold text-slate-800">${item.name}</p>
+            <p class="text-xs text-slate-500">Precio: Por consultar</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="changeQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-white border border-slate-200 font-bold text-slate-600">-</button>
+            <span class="text-sm font-bold w-5 text-center">${item.qty}</span>
+            <button onclick="changeQty(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-white border border-slate-200 font-bold text-slate-600">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleCart() {
+      const modal = document.getElementById("cart-modal");
+      if (modal.classList.contains("hidden")) {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      } else {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+    }
+
+    function sendWhatsApp() {
+      if (cart.length === 0) return;
+      const lines = cart.map(i => `• ${i.qty}x ${i.name}`).join("\n");
+      const message = `¡Hola Pippi Mundo Infantil! Vi su catálogo web y me gustaría consultar precios y disponibilidad de:\n\n${lines}`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank");
+    }
+
+    renderProducts();
+    updateCartUI();
+  </script>
+</body>
+</html>
